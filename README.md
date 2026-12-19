@@ -63,8 +63,8 @@ La demo se publica con Workers Builds: cada push a `main` construye y despliega 
   (aplica las migraciones nuevas antes de publicar).
 - Secretos del Worker: `AUTH_SECRET` (cadena larga aleatoria) y `VAPID_PRIVATE_KEY`.
   La clave VAPID pública va en `NEXT_PUBLIC_VAPID_PUBLIC_KEY` en `wrangler.jsonc`.
-- Apagados en la demo (descomentar en `wrangler.jsonc` cuando estén listos):
-  - R2 `salones-media` para subir fotos del catálogo. Sin R2, los estilos se agregan con una URL de imagen.
+- R2 `salones-media` guarda las fotos del catálogo que sube el gerente.
+- Apagado en la demo (descomentar en `wrangler.jsonc` cuando esté listo):
   - Email Service (`send_email`), que necesita un dominio remitente y `MAIL_FROM`. Sin él, los correos solo se registran.
 
 Desde una terminal con `npx wrangler login` también sirve `npm run db:migrate:remote` y `npm run deploy`.

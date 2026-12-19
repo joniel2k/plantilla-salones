@@ -14,9 +14,8 @@
     { "binding": "DB", "database_name": "salones", "database_id": "fcdd2126-1cdc-4a34-8e26-a271123c2349", "migrations_dir": "migrations" }
   ],
   // Style catalog images uploaded by managers (visual consult module).
-  // Off in the demo: R2 is not enabled on the account yet. Without it, styles take an image URL.
-  // To turn on: enable R2, create the bucket, then uncomment.
-  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salones-media" }],
+  // Without this binding, styles can still take an image URL.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salones-media" }],
   // Cloudflare Email Service: sign-in codes and appointment emails.
   // Off in the demo: it needs a sender domain. Without it, mail is only logged.
   // "send_email": [{ "name": "EMAIL" }],
