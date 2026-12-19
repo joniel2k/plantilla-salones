@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salones",
+  "main": "custom-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The cron handler imports server modules outside React's server build.
+  "alias": { "server-only": "./src/lib/shims/empty.ts" },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "salones" }],
+  // All salons share one D1 database; every row carries salon_id.
+  // Create it with: npx wrangler d1 create salones   (then paste the id below)
+  "d1_databases": [
+    { "binding": "DB", "database_name": "salones", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+  ],
+  // Style catalog images uploaded by managers (visual consult module).
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salones-media" }],
+  // Cloudflare Email Service: sign-in codes and appointment emails.
+  "send_email": [{ "name": "EMAIL" }],
+  // 24 h reminders and hold cleanup, every 15 minutes (see custom-worker.ts).
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "MAIL_FROM": "",
+    "ROOT_DOMAIN": "",
+    "DEMO_LOGIN": "1",
+    "VAPID_SUBJECT": "mailto:admin@example.com",
+    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": ""
+  }
+  // Secrets (npx wrangler secret put …): AUTH_SECRET, VAPID_PRIVATE_KEY
+}

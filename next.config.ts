@@ -1,9 +1,9 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
+
+// Gives `next dev` the same bindings (D1, R2, Email) as the deployed Worker, backed by local storage.
+initOpenNextCloudflareForDev();
