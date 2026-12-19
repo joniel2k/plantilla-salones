@@ -1,30 +1,34 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "salones",
+  "name": "plantilla-salones",
   "main": "custom-worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // The cron handler imports server modules outside React's server build.
   "alias": { "server-only": "./src/lib/shims/empty.ts" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "salones" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "plantilla-salones" }],
   // All salons share one D1 database; every row carries salon_id.
   // Create it with: npx wrangler d1 create salones   (then paste the id below)
   "d1_databases": [
-    { "binding": "DB", "database_name": "salones", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "salones", "database_id": "fcdd2126-1cdc-4a34-8e26-a271123c2349", "migrations_dir": "migrations" }
   ],
   // Style catalog images uploaded by managers (visual consult module).
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salones-media" }],
+  // Off in the demo: R2 is not enabled on the account yet. Without it, styles take an image URL.
+  // To turn on: enable R2, create the bucket, then uncomment.
+  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "salones-media" }],
   // Cloudflare Email Service: sign-in codes and appointment emails.
-  "send_email": [{ "name": "EMAIL" }],
+  // Off in the demo: it needs a sender domain. Without it, mail is only logged.
+  // "send_email": [{ "name": "EMAIL" }],
   // 24 h reminders and hold cleanup, every 15 minutes (see custom-worker.ts).
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
     "MAIL_FROM": "",
     "ROOT_DOMAIN": "",
     "DEMO_LOGIN": "1",
+    "DEFAULT_SALON": "demo",
     "VAPID_SUBJECT": "mailto:admin@example.com",
-    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": ""
+    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": "BOb8q9QgEZNvhCsueqWFt9sX0hUZ8R2GXdYFV9i5NtxrgsmBXtGCzq_kDpqQDJ6_Zgs__OqRW_6Iqom1b125CEE"
   }
   // Secrets (npx wrangler secret put …): AUTH_SECRET, VAPID_PRIVATE_KEY
 }

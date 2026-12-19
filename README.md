@@ -55,14 +55,21 @@ En local, el código de acceso se muestra en pantalla. Cuentas de ejemplo: `mana
 
 ## Publicar en Cloudflare
 
-1. `npx wrangler login`
-2. `npx wrangler d1 create salones` y pegar el `database_id` en `wrangler.jsonc`.
-3. `npx wrangler r2 bucket create salones-media`
-4. Secretos: `npx wrangler secret put AUTH_SECRET` (cadena larga aleatoria) y `npx wrangler secret put VAPID_PRIVATE_KEY`.
-   Las claves VAPID se generan con `npx web-push generate-vapid-keys` (la pública va en `NEXT_PUBLIC_VAPID_PUBLIC_KEY`).
-5. Email: dar de alta el dominio remitente en Cloudflare Email Service y poner `MAIL_FROM` en `wrangler.jsonc`.
-6. `npm run db:migrate:remote` y `npm run deploy`.
-7. Crear un salón: `npx tsx db/seed.ts misalon > s.sql`, editar nombre y datos, y `npx wrangler d1 execute salones --remote --file s.sql`.
+La demo se publica con Workers Builds: cada push a `main` construye y despliega solo.
+
+- Worker: `plantilla-salones`. Base D1: `salones` (su id ya está en `wrangler.jsonc`).
+- Comando de build: `npx opennextjs-cloudflare build`
+- Comando de deploy: `npx wrangler d1 migrations apply salones --remote && npx opennextjs-cloudflare deploy`
+  (aplica las migraciones nuevas antes de publicar).
+- Secretos del Worker: `AUTH_SECRET` (cadena larga aleatoria) y `VAPID_PRIVATE_KEY`.
+  La clave VAPID pública va en `NEXT_PUBLIC_VAPID_PUBLIC_KEY` en `wrangler.jsonc`.
+- Apagados en la demo (descomentar en `wrangler.jsonc` cuando estén listos):
+  - R2 `salones-media` para subir fotos del catálogo. Sin R2, los estilos se agregan con una URL de imagen.
+  - Email Service (`send_email`), que necesita un dominio remitente y `MAIL_FROM`. Sin él, los correos solo se registran.
+
+Desde una terminal con `npx wrangler login` también sirve `npm run db:migrate:remote` y `npm run deploy`.
+
+Crear un salón: `npx tsx db/seed.ts misalon > s.sql`, editar nombre y datos, y `npx wrangler d1 execute salones --remote --file s.sql`.
 
 `DEMO_LOGIN=1` muestra el código en pantalla solo para emails `*.test` (útil en la demo). Ponlo en `0` en producción.
 
